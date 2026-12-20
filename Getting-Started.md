@@ -10,7 +10,7 @@ toolbar or the wizard, install `Honu.Maui.Core` and go to [their pages](Home).
 
 ```bash
 dotnet add package Honu.Maui.EntityFlow
-dotnet add package Honu.Maui.EntityFlow.EF
+dotnet add package Honu.Maui.EntityFlow.EntityFrameworkCore
 ```
 
 ## 2. Entity
@@ -116,7 +116,7 @@ builder
     });
 
 builder.Services.AddDbContextFactory<AppDbContext>(o => o.UseSqlite(connectionString));
-builder.Services.AddEfEntityStore<AppDbContext, Product>(o => o
+builder.Services.AddEntityFrameworkEntityStore<AppDbContext, Product>(o => o
     .AddSort("name", "Name", q => q.OrderBy(p => p.Name))
     .UseSearch((q, text) => q.Where(p => p.Name.Contains(text))));
 ```

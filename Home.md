@@ -7,7 +7,7 @@ Building blocks for .NET MAUI line-of-business apps. Use only the parts you need
 | `Honu.Maui.Core` | [navigation](Navigation), [reactive toolbar](Toolbar), [wizard](Wizard); depends on MAUI only |
 | `Honu.Maui.Popups` | [dialog with a result, wait form](Popups) over CommunityToolkit.Maui |
 | `Honu.Maui.EntityFlow` | [list, detail and edit pages](EntityFlow) of your entities; brings `Honu.Maui.Core` |
-| `Honu.Maui.EntityFlow.EF` | [store](Stores) over Entity Framework Core |
+| `Honu.Maui.EntityFlow.EntityFrameworkCore` | [store](Stores) over Entity Framework Core |
 | `Honu.Maui.EntityFlow.Xpo` | [store](Stores) over DevExpress XPO |
 | `Honu.Maui.EntityFlow.OData` | [store](Stores) over an OData service, with an [offline cache](Offline-Cache) |
 

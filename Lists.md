@@ -32,7 +32,7 @@ await navigator.OpenListAsync<Customer>(new ListRequest
 Sort options are defined with the store. The first one is the default.
 
 ```csharp
-services.AddEfEntityStore<AppDbContext, Customer>(o => o
+services.AddEntityFrameworkEntityStore<AppDbContext, Customer>(o => o
     .AddSort("name", "Name", q => q.OrderBy(c => c.Name))
     .AddSort("city", "City", q => q.OrderBy(c => c.City).ThenBy(c => c.Name)));
 ```
@@ -47,7 +47,7 @@ protected override IReadOnlyList<SortOption> GetSortOptions()
 A list that sorts or searches **in its own way** gets its own store under a key:
 
 ```csharp
-services.AddEfEntityStore<AppDbContext, Customer>("directory", o => o
+services.AddEntityFrameworkEntityStore<AppDbContext, Customer>("directory", o => o
     .AddSort("newest", "Newest first", q => q.OrderByDescending(c => c.Id)));
 ```
 

@@ -17,15 +17,15 @@ Every registration has a second form with a key, for [lists with their own sorti
 
 ```csharp
 builder.Services.AddDbContextFactory<AppDbContext>(o => o.UseSqlite(connectionString));
-builder.UseHonuEntityFlowEF<AppDbContext>();   // optional: fails at startup when the factory is missing
+builder.UseHonuEntityFlowEntityFramework<AppDbContext>();   // optional: fails at startup when the factory is missing
 
-builder.Services.AddEfEntityStore<AppDbContext, Product>(o => o
+builder.Services.AddEntityFrameworkEntityStore<AppDbContext, Product>(o => o
     .AddSort("name", "Name", q => q.OrderBy(p => p.Name))
     .UseSearch((q, text) => q.Where(p => p.Name.Contains(text))));
 ```
 
-Lists read without tracking. Each edit has its own `DbContext`. For `Include`, derive from `EfEntityStore` and override
-`CreateQuery`.
+Lists read without tracking. Each edit has its own `DbContext`. For `Include`, derive from
+`EntityFrameworkEntityStore` and override `CreateQuery`.
 
 ## DevExpress XPO
 
